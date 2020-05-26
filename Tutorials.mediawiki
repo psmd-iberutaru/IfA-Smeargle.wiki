@@ -23,7 +23,7 @@ The core of using the terminal script version revolves around the script functio
 
 The script name is just the name of the script that you want to run. This is the most convenient way of implementing a command-line interface to this library while also maintaining its ability to be imported like an entire module. (Hence the <code>-m</code> flag in the command-line call.)
 
-The configuration file is a [https://en.wikipedia.org/wiki/INI_file <code>.ini file</code>]. The [https://github.com/DiffSK/configobj ConfigObj module] is used to parse these configuration files. In general, the individual configuration files should have enough documentation to inform what each parameter controls and how to use it. All configuration files are also validated when they are read during the running of the script; the program raises errors if validation failed.
+The configuration file is a [https://en.wikipedia.org/wiki/INI_file <code>.ini</code> file]. The [https://github.com/DiffSK/configobj ConfigObj module] is used to parse these configuration files. In general, the individual configuration files should have enough documentation to inform what each parameter controls and how to use it. All configuration files are also validated when they are read during the running of the script; the program raises errors if validation failed.
 
 Logs are also important. Log files are created or reopened every time a terminal script is ran. Informational, warning, and non-stopping errors are written to the log file; it is very common for these messages to also be printed to the terminal while the script is being ran.
 
