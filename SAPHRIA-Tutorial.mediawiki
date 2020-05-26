@@ -21,7 +21,7 @@ The following highlights the scripts that you will use in this tutorial:
 
 Data masks are very important. They mask out pixels that may be unwanted. Examples include broken pixels or overly hot pixels among others. All of the masking scripts below calculate the mask and save it as a new mask fits file. Information about the mask is saved to the fits header of the given mask.
 
-Masks should be the same for all data fits files as they are inherent on the geometry of the detector itself. Successive images taken with the detector should generally still use the same detector geometry, thus the masks are independent of the images themselves. (Data filters do filter/mask pixels based on their value, thus there is one filter file for each filter per data file. More information can be found in the [[#Analyze Data|Analysis]] section.
+Masks should be the same for all data fits files as they are inherent on the geometry of the detector itself. Successive images taken with the detector should generally still use the same detector geometry, thus the masks are independent of the images themselves. (Data filters do filter/mask pixels based on their value, thus there is one filter file for each filter per data file. More information can be found in the [[#Analyze_Data|Analysis]] section.
 
 The following highlights the scripts that you will use in this tutorial:
 
