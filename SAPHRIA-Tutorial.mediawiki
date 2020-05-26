@@ -9,15 +9,31 @@ You can generate the tutorial files using the following terminal command.
 
 SAPHRIA data fits files do not generally have the most informational file names. The file name is just a time-stamp of when they were taken. As such, it is helpful to rename these files to include important information.
 
-The reformatting scripts help in this functionality. They append tags describing information about the fits files and also write this information to the Header of every fits file that is considered data.
+The reformatting scripts help in this functionality. They append tags describing information about the fits files and also write this information to the fits header of every fits file that is considered data.
 
-The following highlights the scripts that you will use in this tutorial, in order:
+The following highlights the scripts that you will use in this tutorial:
 
 ; Script
 : <code>d</code>
 : Info
 
+=== Mask Data ===
 
+Data masks are very important. They mask out pixels that may be unwanted. Examples include broken pixels or overly hot pixels among others. All of the masking scripts below calculate the mask and save it as a new mask fits file. Information about the mask is saved to the fits header of the given mask.
+
+Masks should be the same for all data fits files as they are inherent on the geometry of the detector itself. Successive images taken with the detector should generally still use the same detector geometry, thus the masks are independent of the images themselves. (Data filters do filter/mask pixels based on their value, thus there is one filter file for each filter per data file. More information can be found in the [[#Analyze Data|Analysis]] section.
+
+The following highlights the scripts that you will use in this tutorial:
+
+; Script
+: <code>d</code>
+: Info
+
+=== Analyze Data ===
+
+This is a very important step. The analysis of data does two things.
+
+First off, it computes the data filter for each 
 
 <syntaxhighlight lang="python">
 
