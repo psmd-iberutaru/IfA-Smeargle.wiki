@@ -97,6 +97,8 @@ Download the SAPHRIA_tutorial.ini configuration file and place it in the same di
 
 <code>python -m IfA_Smeargle script_generate_saphria_tutorial SAPHRIA_tutorial.ini</code>
 
+----
+
 Once the tutorial is generated, you will notice that a new tutorial directory has been made with generated data files that resemble SAPHRIA data cubes in a data directory within the new tutorial directory. New configuration files, one for each configurable module, have also been copied over into the tutorial directory. Like SAPHIRA data cubes, these fits files do not have very descriptive names. 
 
 We need to add a detector name first. In the ''tutorial_reformat_configuration.ini'' file, fill the ''data_directory'' parameter (this will be the relative path to the fits data, default for this tutorial is ''ifas_tutorial/tutorial_data/''). Also, give this detector a name, fill the ''[renaming] -> detector_name'' parameter (''tutorial'' or something similar is suggested). We can now apply this new detector name, run the following:
@@ -113,7 +115,7 @@ Finally, for reformatting the data, subframes reduce the current 3D data cube in
 
 You may also notice that many of the parameters you provided 
 
----
+----
 
 Next we aim to develop masks. Masks are geometric based, unlike filters which are value based. We will create a mask for few columns and a small rectangle of our newly made subframe(s). In the masking configuration file, ''tutorial_masking_configuration.ini'', you can input columns to mask, ''[geometry] -> column_list'', and you can input the column and row range that the rectangle mask will be defined by, ''[geometry] -> rectangle_column_range'' and ''[geometry] -> rectangle_row_range''. You also must enable (set to True) their run parameters, ''[geometry] -> run_mask_columns'' and ''[geometry] -> run_mask_rectangle'', respectively. You can also apply a name for these masks with ''mask_file_name'', but each mask must have a different name (the default is a random name). Once these parameters are assigned, you can run the masking scripts. 
 
@@ -127,7 +129,7 @@ These commands make two mask files. However, analysis of data only accepts one m
 
 This file is now considered as the "mask" of your data files. 
 
----
+----
 
 Next is the analysis of the data. You may have noticed that you have your subframes and your original data in the same folder. It would be problematic to run the analysis on the large original data files. Feel free to put them in an archive (suggested as you do not lose anything) or delete them. The subframes are the important files for analysis.
 
@@ -139,7 +141,7 @@ First, for heatmaps, you need to apply the parameters to compute the analysis of
 
 For all analysis fits files, masked or filtered pixels are converted into NaNs in the data frame; other computed values relevant to plotting is stored in the header of the analysis file. As many [https://docs.astropy.org/en/stable/io/fits/usage/headers.html#hierarch-cards HIERARCH] and [https://docs.astropy.org/en/stable/io/fits/usage/headers.html#continue-cards CONTINUE] cards are used in the headers, it is not suggested to open these fits files without Astropy or to edit their header cards.
 
----
+----
 
 Finally, plotting the data computed from the analysis is the final step that must be taken. Plotting can also be done using script commands.
 
