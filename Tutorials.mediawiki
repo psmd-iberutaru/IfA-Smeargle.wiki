@@ -9,11 +9,12 @@ All of the tutorials are specific to a single detector and their functions. This
 This is first and foremost a scripting library of functions designed to take detector data, process and analyze it, and finally return useful plots or numbers to the end user for the purposes of characterizing the detector. The overall design principle is that it should be both usable from the command line through script calls and configuration files, and it should also be usable as a normal Python module that can be imported. 
 
 As such, both should be valid:
-;Terminal script : <code>python -m IfA_Smeargle {script_name} {config_file} </code>
-;Python import : ```python import IfA_Smeargle as ifas```
+; Terminal script 
+: <code>python -m IfA_Smeargle {script_name} {config_file} </code>
+;Python import 
+: ```python 
+import IfA_Smeargle as ifas```
 
-
-<code>python -m IfA_Smeargle {script_name} {config_file} </code>
 
 ```ruby
 require 'redcarpet'
