@@ -8,17 +8,32 @@ All of the tutorials are specific to a single detector and their functions. This
 
 This is first and foremost a scripting library of functions designed to take detector data, process and analyze it, and finally return useful plots or numbers to the end user for the purposes of characterizing the detector. The overall design principle is that it should be both usable from the command line through script calls and configuration files, and it should also be usable as a normal Python module that can be imported. 
 
-As such, both should be valid:
+As such, both should be valid usages of this library:
 ; Terminal script 
 <code>python -m IfA_Smeargle {script_name} {config_file} </code>
 ;Python import 
 ```python
 import IfA_Smeargle as ifas
 ```
+Most tutorials deal with the terminal script version as it is the easiest one to use for the end user. The latter one requires knowledge that is not complex, but a bit out of scope for tutorials. 
 
+=== Terminal Script Version ===
 
-```ruby
-require 'redcarpet'
-markdown = Redcarpet.new("Hello World!")
-puts markdown.to_html
+The core of using the terminal script version revolves around the script function's name and the configuration file. The configuration file sets the parameters that the script function will use when doing what it is supposed to do.
+
+The script name is just the name of the script that you want to run. This is the most convenient way of implementing a command-line interface to this library while also maintaining its ability to be imported like an entire module. (Hence the <code>-m</code> flag in the command-line call.)
+
+The configuration file is a [https://en.wikipedia.org/wiki/INI_file <code>.ini file</code>]. The [https://github.com/DiffSK/configobj ConfigObj module] is used to parse these configuration files. In general, the individual configuration files should have enough documentation to inform what each parameter controls and how to use it. All configuration files are also validated when they are read during the running of the script; the program raises errors if validation failed.
+
+Logs are also important. Log files are created or reopened every time a terminal script is ran. Informational, warning, and non-stopping errors are written to the log file; it is very common for these messages to also be printed to the terminal while the script is being ran.
+
+For the full syntax of the terminal script call, you can call the help menu: <code> python -m IfA_Smeargle -h </code>
+
+=== Python Import Version ===
+
+It is a code of Python that you are able to import functions and module files from one to another, reusing code and also breaking your code up into smaller simple functions. As such, although the primary method of using this module is to use the command-line script calls, it can also be imported like any other module.
+
+The following is the suggested way to import it into whatever file or cell-block/runtime environment you may be currently running. 
+```python
+import IfA_Smeargle as ifas
 ```
