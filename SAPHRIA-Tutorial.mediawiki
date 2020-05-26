@@ -1,0 +1,24 @@
+This is the tutorial for SAPHRIA based arrays. Like all other tutorials, the tutorial files are, for the most part, generated. 
+
+=== Generate Tutorial ===
+
+You can generate the tutorial files using the following terminal command.
+<code>python -m IfA_Smeargle </code>
+
+=== Reformat Data ===
+
+SAPHRIA data fits files do not generally have the most informational file names. The file name is just a time-stamp of when they were taken. As such, it is helpful to rename these files to include important information.
+
+The reformatting scripts help in this functionality. They append tags describing information about the fits files and also write this information to the Header of every fits file that is considered data.
+
+The following highlights the scripts that you will use in this tutorial, in order:
+
+; Script
+: <code>d</code>
+: Info
+
+
+
+<syntaxhighlight lang="python">
+
+</syntaxhighlight>
