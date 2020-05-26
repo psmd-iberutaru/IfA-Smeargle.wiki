@@ -6,7 +6,8 @@ This serves as background information on the tutorial and what its goals are. Fo
 
 === Generate Tutorial ===
 
-You can generate the tutorial files using the following terminal command.
+You can generate the tutorial files using the following terminal command:
+
 <code>python -m IfA_Smeargle script_generate_saphria_tutorial SAPHRIA_tutorial.ini</code>
 
 The SAPHRIA_tutorial.ini can be downloaded from here. 
@@ -75,10 +76,6 @@ The following highlights the scripts for data analysis that you will use in this
 : <code>python -m IfA_Smeargle script_analysis_heatmap tutorial_analysis_configuration.ini</code>
 : This calculates the needed values to create a heatmap plot, masked values are also ignored and "blacked-out" in the heatmap.
 
-; Histogram analysis
-: <code>python -m IfA_Smeargle script_analysis_gaussian_histogram tutorial_analysis_configuration.ini</code>
-: This calculates the needed values to create a histogram plot of all non-masked and non-filtered data. It also fits a Gaussian function to the histogram plots, calculating the mean, standard deviation, amplitude, and maximum of the curve.
-
 === Plotting Data ===
 
 Plotting the data obtained from the analysis is one of the last things done for the processing of the data obtained from the detector. Please note that plotting data generally only accepts analysis fits files (as they have the values of previously computed results). Plotting without first analyzing the data will not be supported.
@@ -91,11 +88,67 @@ The following highlights the scripts that you will use in this tutorial:
 : <code>python -m IfA_Smeargle script_plot_heatmap tutorial_plotting_configuration.ini</code>
 : A heatmap plot is made using the data analysis files created from running the heatmap analysis script. Plot parameters can be found in the ''[heatmap]'' section of the configuration file.
 
-; Histogram plot
-: <code>python -m IfA_Smeargle script_plot_gaussian_histogram tutorial_plotting_configuration.ini</code>
-: A histogram and Gaussian fit plot is made using the data analysis files created from running the histogram analysis script. Plot parameters can be found in the ''[histogram]'' section of the configuration file.
-
 
 == Execution ==
 
-This is the practical implementation of the tutorial. Please read through the messages and instructions and run the terminal commands exactly. The explanations provided are brief, for more information, consult the proper section in [[SAPHRIA-Tutorial#Background|Background]]
+This is the practical implementation of the tutorial. Please read through the messages and instructions and run the terminal commands exactly. The explanations provided are brief, for more information, consult the proper section in [[SAPHRIA-Tutorial#Background|Background]].
+
+Download the SAPHRIA_tutorial.ini configuration file and place it in the same directory as this library, but not within it. In said directory, run this command to generate the tutorial files.
+
+<code>python -m IfA_Smeargle script_generate_saphria_tutorial SAPHRIA_tutorial.ini</code>
+
+Once the tutorial is generated, you will notice that a new tutorial directory has been made with generated data files that resemble SAPHRIA data cubes in a data directory within the new tutorial directory. New configuration files, one for each configurable module, have also been copied over into the tutorial directory. Like SAPHIRA data cubes, these fits files do not have very descriptive names. 
+
+We need to add a detector name first. In the ''tutorial_reformat_configuration.ini'' file, fill the ''data_directory'' parameter (this will be the relative path to the fits data, default for this tutorial is ''ifas_tutorial/tutorial_data/''). Also, give this detector a name, fill the ''[renaming] -> detector_name'' parameter (''tutorial'' or something similar is suggested). We can now apply this new detector name, run the following:
+
+<code>python -m IfA_Smeargle script_detector_renameing tutorial_reformat_configuration.ini</code>
+
+Along with the detector name, it would be informative to know what bias voltage each of these data files were taken at. In the configuration file, ''[renaming] -> voltage_pattern'' is the bias voltage pattern for each set of data. This pattern is set when the image data itself was being taken. For the sake of this tutorial, assign it ''1,2,3,4,5''. We can now apply the bias voltage values and trends to the name of our data fits files.
+
+<code>python -m IfA_Smeargle script_voltage_pattern_renameing tutorial_reformat_configuration.ini</code>
+
+Finally, for reformatting the data, subframes reduce the current 3D data cube into a conventional 2D image. Two ranges of data cubes are averaged and subtracted from each other to result in the subframe. The ranges are specified by ''[subframe] -> start_chunks'' and ''[subframe] -> end_chunks''; the frame indexes ''XX,YY'' and ''ZZ,WW'' respectively should be used for this tutorial. You can also control the method of averaging with ''[subframe] -> average_method''; here ''median'' is the method we will use here. Once these parameters are added to the configuration file, you can run the script.
+
+<code>python -m IfA_Smeargle script_subframe_endpoints tutorial_reformat_configuration.ini</code>
+
+You may also notice that many of the parameters you provided 
+
+---
+
+Next we aim to develop masks. Masks are geometric based, unlike filters which are value based. We will create a mask for few columns and a small rectangle of our newly made subframe(s). In the masking configuration file, ''tutorial_masking_configuration.ini'', you can input columns to mask, ''[geometry] -> column_list'', and you can input the column and row range that the rectangle mask will be defined by, ''[geometry] -> rectangle_column_range'' and ''[geometry] -> rectangle_row_range''. You also must enable (set to True) their run parameters, ''[geometry] -> run_mask_columns'' and ''[geometry] -> run_mask_rectangle'', respectively. You can also apply a name for these masks with ''mask_file_name'', but each mask must have a different name (the default is a random name). Once these parameters are assigned, you can run the masking scripts. 
+
+<code>python -m IfA_Smeargle script_mask_columns tutorial_masking_configuration.ini</code>
+
+<code>python -m IfA_Smeargle script_mask_rectangle tutorial_masking_configuration.ini</code>
+
+These commands make two mask files. However, analysis of data only accepts one mask file. These two mask files can be combined using another script call. You cannot assign a custom name to this mask via the script (although you can rename the file as normal).
+
+<code>python -m IfA_Smeargle script_synthesize_masks tutorial_masking_configuration.ini</code> 
+
+This file is now considered as the "mask" of your data files. 
+
+---
+
+Next is the analysis of the data. You may have noticed that you have your subframes and your original data in the same folder. It would be problematic to run the analysis on the large original data files. Feel free to put them in an archive (suggested as you do not lose anything) or delete them. The subframes are the important files for analysis.
+
+Doing analysis is just as simple as all other scripts. The configuration file for analysis is ``tutorial_analysis_configuration.ini``
+
+First, for heatmaps, you need to apply the parameters to compute the analysis of heatmaps. In the case for heatmaps, there is no parameter other than the run parameter. Set ''[heatmap] -> heatmap_run'' to True and run the analysis,
+
+<code>python -m IfA_Smeargle script_analysis_heatmap tutorial_analysis_configuration.ini</code> 
+
+For all analysis fits files, masked or filtered pixels are converted into NaNs in the data frame; other computed values relevant to plotting is stored in the header of the analysis file. As many [https://docs.astropy.org/en/stable/io/fits/usage/headers.html#hierarch-cards HIERARCH] and [https://docs.astropy.org/en/stable/io/fits/usage/headers.html#continue-cards CONTINUE] cards are used in the headers, it is not suggested to open these fits files without Astropy or to edit their header cards.
+
+---
+
+Finally, plotting the data computed from the analysis is the final step that must be taken. Plotting can also be done using script commands.
+
+For the all plots, the plotting configuration file contains all of the needed parameters and customization settings for the plots. For heatmaps, the following is suggested.
+
+* Nothing
+
+Once the settings have been applied, you can run the plots using another script command.
+
+<code>python -m IfA_Smeargle script_plot_heatmap tutorial_plot_configuration.ini</code> 
+
+Please note that if a plotting function tries to plot data from an analysis file that was not created (or at least contains) the computed parameters required for that plot, then the plotting function will not plot data from the file. The current implementation to check is a run flag within the header file of the analysis fits file.
