@@ -13,7 +13,8 @@ As such, both should be valid:
 <code>python -m IfA_Smeargle {script_name} {config_file} </code>
 ;Python import 
 ```python 
-import IfA_Smeargle as ifas```
+import IfA_Smeargle as ifas
+```
 
 
 ```ruby
