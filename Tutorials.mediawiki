@@ -1,3 +1,18 @@
 Tutorials are for new users, or old users who really just forgot how these functions work. The purpose is to walk through simple examples to assist in the execution of a script and to allow the user to be familiar with the operation of the code.
 
 Tutorials are not a place for the documentation of the functions themselves. Each function should have a [https://www.python.org/dev/peps/pep-0257/ docstring] documentation that function. 
+
+=== General ===
+
+All of the tutorials are specific to a single detector and their functions. This tutorial serves as a basis that all of the those tutorials built off of. In essence, functionality and operation common to all of the detector tutorials are shared here. It is highly suggested that this tutorial is read through first.
+
+This is first and foremost a scripting library of functions designed to take detector data, process and analyze it, and finally return useful plots or numbers to the end user for the purposes of characterizing the detector. The overall design principle is that it should be both usable from the command line through script calls and configuration files, and it should also be usable as a normal Python module that can be imported. 
+
+To this means, the 
+
+<syntaxhighlight lang="cpp">
+#include <iostream>
+int m2 (int ax, char *p_ax) {
+  std::cout <<"Hello World!";
+  return 0;
+}</syntaxhighlight>
