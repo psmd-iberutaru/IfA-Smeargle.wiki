@@ -133,7 +133,11 @@ This file is now considered as the "mask" of your data files.
 
 Next is the analysis of the data. You may have noticed that you have your subframes and your original data in the same folder. It would be problematic to run the analysis on the large original data files. Feel free to put them in an archive (suggested as you do not lose anything) or delete them. The subframes are the important files for analysis.
 
-Doing analysis is just as simple as all other scripts. The configuration file for analysis is ``tutorial_analysis_configuration.ini``
+Doing analysis is just as simple as all other scripts. The configuration file for analysis is ''tutorial_analysis_configuration.ini''
+
+A single mask may be applied to all data files. The mask file path must be specified in the analysis configuration file. This path should be assigned to ''mask_file'' in the analysis configuration file. It is usually the case that this mask file will be the synthesized mask file created earlier. 
+
+Filters are also computed at runtime. Specifying which filters and what parameters these filers use is specified in the ''tutorial_masking_configuration.ini''. However, as analysis scripts are called using the analysis configuration file, you must provide the path to the masking configuration. This path should be assigned to ''filter_config_file'' in the analysis configuration file. (Providing a directory of filter files and omitting the ''filter_config_file'' parameter is also acceptable, but its usage will not be covered here.)
 
 First, for heatmaps, you need to apply the parameters to compute the analysis of heatmaps. In the case for heatmaps, there is no parameter other than the run parameter. Set ''[heatmap] -> heatmap_run'' to True and run the analysis,
 
