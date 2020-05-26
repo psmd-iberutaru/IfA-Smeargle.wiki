@@ -1,4 +1,4 @@
-This is the tutorial for SAPHRIA based arrays. Like all other tutorials, the tutorial files are, for the most part, generated. 
+This is the tutorial for SAPHRIA based arrays. Like all other tutorials, the tutorial files are, for the most part, generated. If you have not seen the [[Tutorial|general tutorial]] first, please do.
 
 === Generate Tutorial ===
 
@@ -35,7 +35,7 @@ This is a very important step. The analysis of data does two things.
 
 First, it computes the data filter for each data file. It supports calculating it on runtime (the suggested method) or using already pre-computed data filters. Filters computed on the fly are saved in fits files that also describe the filter parameters. In this tutorial, only filters calculated on runtime will be covered.
 
-Secondly, it computes values later used for [[SAPHRIA-Tutorial#Plotting-Data|plotting]] the images. This is so that, if there are lengthy computations involved, replotting does not also require recomputation (and thus a long time). The analysis uses data masks and filters before computing the values (naturally). These values, and the analysis fits file, it also saved.
+Secondly, it computes values later used for [[SAPHRIA-Tutorial#Plotting-Data|plotting]] the images. This is so that, if there are lengthy computations involved, replotting does not also require recomputation (and thus a long time). The analysis uses data masks and filters before computing the values (naturally). These values, and the analysis fits file, are also saved.
 
 The following highlights the scripts that you will use in this tutorial:
 
