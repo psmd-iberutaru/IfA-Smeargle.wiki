@@ -10,9 +10,8 @@ This is first and foremost a scripting library of functions designed to take det
 
 To this means, the 
 
-<syntaxhighlight lang="cpp">
-#include <iostream>
-int m2 (int ax, char *p_ax) {
-  std::cout <<"Hello World!";
-  return 0;
-}</syntaxhighlight>
+```
+function test() {
+  console.log("notice the blank line before this function?");
+}
+```
