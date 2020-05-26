@@ -145,7 +145,7 @@ First, for heatmaps, you need to apply the parameters to compute the analysis of
 
 <code>python -m IfA_Smeargle script_analysis_heatmap tutorial_analysis_configuration.ini</code> 
 
-For all analysis fits files, masked or filtered pixels are converted into NaNs in the data frame; other computed values relevant to plotting is stored in the header of the analysis file. As many [https://docs.astropy.org/en/stable/io/fits/usage/headers.html#hierarch-cards HIERARCH] and [https://docs.astropy.org/en/stable/io/fits/usage/headers.html#continue-cards CONTINUE] cards are used in the headers, it is not suggested to open these fits files without Astropy or to edit their header cards.
+For all analysis fits files, masked or filtered pixels are converted into NaNs in the data frame; other computed values relevant to plotting is stored in the header of the analysis file. As many [https://docs.astropy.org/en/stable/io/fits/usage/headers.html#hierarch-cards HIERARCH] and [https://docs.astropy.org/en/stable/io/fits/usage/headers.html#continue-cards CONTINUE] cards are used in the headers, it is not suggested to open these fits files without Astropy to edit their header cards.
 
 ----
 
