@@ -46,7 +46,7 @@ The following highlights the scripts that you will use in this tutorial:
 : <code>python -m IfA_Smeargle script_mask_columns tutorial_masking_configuration.ini</code>
 : This creates a mask for all of the pixels in columns provided by the 0-indexed list ''[geometric] -> column_list''.
 
-; Mask columns of pixels
+; Mask a rectangle
 : <code>python -m IfA_Smeargle script_mask_rectangle tutorial_masking_configuration.ini</code>
 : This creates a mask for all of the pixels within a rectangle bounded on the x-axis/column-axis by ''[geometric] -> rectangle_column_range'' and on the y-axis/row-axis by ''[geometric] -> rectangle_row_range''.
 
@@ -59,13 +59,13 @@ The following highlights the scripts that you will use in this tutorial:
 
 This is a very important step. The analysis of data does two things.
 
-First, it computes the data filter for each data file. It supports calculating it on runtime (the suggested method) or using already pre-computed data filters. Filters computed on the fly are saved in fits files that also describe the filter parameters. In this tutorial, only filters calculated on runtime will be covered.
+First, it computes the data filter for each data file. It supports calculating it at runtime (the suggested method) or using already pre-computed data filters. In this tutorial, only filters calculated at runtime will be covered.
 
 Secondly, it computes values later used for [[SAPHRIA-Tutorial#Plotting-Data|plotting]] the images. This is so that, if there are lengthy computations involved, replotting does not also require recomputation (and thus a long time). The analysis uses data masks and filters before computing the values (naturally). These values, and the analysis fits file, are also saved.
 
 The following highlights the scripts for filtering that you will use in this tutorial: (Please note that the parameters for filters is in the same configuration file as the parameters for masks; the mask configuration file location can be specified with the ''filter_config_file'' parameter in the analysis configuration file.)
 
-; Heatmap analysis
+; Masking values outside standard deviation multiple
 : <code>python -m IfA_Smeargle script_filter_sigma_value tutorial_masking_configuration.ini</code>
 : Note, this command is not run, but it is the same command that would produce the same filter files that is automatically applied during the analysis section of this tutorial. This filter filters out all pixels that have a value outside some multiple (''[filter] -> sigma_multiple'') of the standard deviation away from the mean. 
 
@@ -138,6 +138,8 @@ Doing analysis is just as simple as all other scripts. The configuration file fo
 A single mask may be applied to all data files. The mask file path must be specified in the analysis configuration file. This path should be assigned to ''mask_file'' in the analysis configuration file. It is usually the case that this mask file will be the synthesized mask file created earlier. 
 
 Filters are also computed at runtime. Specifying which filters and what parameters these filers use is specified in the ''tutorial_masking_configuration.ini''. However, as analysis scripts are called using the analysis configuration file, you must provide the path to the masking configuration. This path should be assigned to ''filter_config_file'' in the analysis configuration file. (Providing a directory of filter files and omitting the ''filter_config_file'' parameter is also acceptable, but its usage will not be covered here.)
+
+For this tutorial, in the masking configuration file, set the filter run parameter, ''run_filter_sigma_value'', for the sigma filter and provide the multiple, ''sigma_multiple'' by which all values outside will be considered filtered. When the analysis script it run, this filter will also be run and applied automatically. Ensure that the masking configuration file path is provided to the analysis configuration file by the ''filter_config_file'' parameter in the analysis file.
 
 First, for heatmaps, you need to apply the parameters to compute the analysis of heatmaps. In the case for heatmaps, there is no parameter other than the run parameter. Set ''[heatmap] -> heatmap_run'' to True and run the analysis,
 
