@@ -1,4 +1,4 @@
 === [[Home]] ===
 
 === [[Tutorials]] ===
-[[SAPHRIA-Tutorial|SAPHRIA Tutorial]]
+[[SAPHIRA-Tutorial|SAPHIRA Tutorial]]
