@@ -24,7 +24,7 @@ From there, open the configuration file (by default it will be ''tutorial_config
 ** The minimum value that can be generated for the random data values.
 * <code>[generation] maximum_range = 100</code>
 ** The maximum value that can be generated for the random data values.
-* <code>[generation] data_shape = 1000,250,300</code>
+* <code>[generation] data_shape = 1440,256,320</code>
 ** The dimensional shape of the data within the fits file.
 
 With these tutorial configuration parameters set, you can now initiate the command to generate the tutorial. For this tutorial, SAPHIRA detectors and arrays, use the following: (If you renamed the generated configuration file, apply the new name instead.)
