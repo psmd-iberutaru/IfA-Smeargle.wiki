@@ -1,1 +1,22 @@
-Welcome to the IfA-Smeargle wiki!
+Welcome to the IfA_Smeargle wiki!
+
+== Installation ==
+
+Installing this library for usage is more or less easy. By doing this install, this library will be installed as a package into your default Python installation.
+
+''This installation assumes that <code>pip</code> is already preinstalled, it should come with most distributions. Run <code>pip --version</code> to ensure that you have it installed.''
+
+First, you need to download the source code. You can download the code by one of two ways:
+
+* Clone this repository using Git (recommended)
+* [https://github.com/psmd-iberutaru/IfA_Smeargle/archive/master.zip Download via zip archive]
+
+When you have downloaded the files (and extracted if need be), then please navigate to the directory that contains the program files. (Specifically, move to the same directory that contains the <code>setup.py</code> and <code>requirements.txt</code> files for IfA_Smeargle.)
+
+To complete the installation of this package, execute the following while in the directory:
+
+<code>pip install .</code>
+
+All done, the package is installed and the wheel is created. You should be able to use it normally now.
+
+
