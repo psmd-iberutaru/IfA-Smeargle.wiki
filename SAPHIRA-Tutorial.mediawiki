@@ -6,7 +6,7 @@ This is the tutorial for SAPHIRA based arrays. Like all other tutorials, the tut
 
 Run the following command to create a tutorial configuration file, you will use this configuration file to set up settings that you will use to create this tutorial. The configuration file should be generated in the same directory that you initiated this command. 
 
-<code>python -m IfA_Smeargle script_special_create_tutorial_configuration_file none</code>
+<code>python -m ifa_smeargle script_special_create_tutorial_configuration_file none</code>
 
 From there, open the configuration file (by default it will be ''tutorial_configuration.ini'') in your favorite text editor. You will want to change the following configuration parameters if they differ and save the file:
 
@@ -29,7 +29,7 @@ From there, open the configuration file (by default it will be ''tutorial_config
 
 With these tutorial configuration parameters set, you can now initiate the command to generate the tutorial. For this tutorial, SAPHIRA detectors and arrays, use the following: (If you renamed the generated configuration file, apply the new name instead.)
 
-<code>python -m IfA_Smeargle script_generate_saphira_tutorial  tutorial_configuration.ini</code>
+<code>python -m ifa_smeargle script_generate_saphira_tutorial  tutorial_configuration.ini</code>
 
 The tutorial should be generated now. 
 
@@ -50,7 +50,7 @@ Let us first try and add a name to the output of the detector. We will append th
 
 Once the configuration parameters are set in the file and saved, then you can run the script that applies the detector name to the data files.
 
-<code>python -m IfA_Smeargle script_detector_renaming ifas_saphira_tutorial/tutorial_reformat_configuration.ini</code>
+<code>python -m ifa_smeargle script_detector_renaming ifas_saphira_tutorial/tutorial_reformat_configuration.ini</code>
 
 You can now check the data files and double check that the files have the detector tag appended to their file names. You can also check that the header of each file has a card recording the detector name you applied.
 
@@ -69,7 +69,7 @@ In the reformatting configuration file, change the following parameters if they 
 
 Once the configuration parameters are set in the file and saved, then you can run the script that applies the bias voltage values and the voltage trends to the data files:
 
-<code>python -m IfA_Smeargle script_voltage_pattern_renaming ifas_saphira_tutorial/tutorial_reformat_configuration.ini</code>
+<code>python -m ifa_smeargle script_voltage_pattern_renaming ifas_saphira_tutorial/tutorial_reformat_configuration.ini</code>
 
 ===Collapse Data Cube into an Image===
 
@@ -101,7 +101,7 @@ The configuration parameters that we will use to accomplish this is listed below
 
 Now, with these defined chunks, method of averaging, and the exposure time, you can run the script and create the collapsed averaged 2D images:
 
-<code>python -m IfA_Smeargle script_collapse_by_average_endpoints ifas_saphira_tutorial/tutorial_reformat_configuration.ini </code>
+<code>python -m ifa_smeargle script_collapse_by_average_endpoints ifas_saphira_tutorial/tutorial_reformat_configuration.ini </code>
 
 You may notice that the data cubes are in the same directory with the new collapsed files. We suggest archiving these files into an archive or moving them out of the data directory. (You may also delete these files if you already have a backup of the data taken from the detector.) Some of the scripts we will be running may not work with 3D data cubes. 
 
@@ -133,7 +133,7 @@ In order to mask columns, the masking parameters must be set first. In the maski
 
 Once these configurations are set, then the mask can be created. The script below should create the mask:
 
-<code>python -m IfA_Smeargle script_mask_columns ifas_saphira_tutorial/tutorial_masking_configuration.ini</code>
+<code>python -m ifa_smeargle script_mask_columns ifas_saphira_tutorial/tutorial_masking_configuration.ini</code>
 
 ===Masking a Rectangle=== 
 
@@ -154,7 +154,7 @@ In order to mask a rectangle of pixels, the masking parameters must be set first
 
 Once these configurations are set, then the mask can be created. The script below should create the mask:
 
-<code>python -m IfA_Smeargle script_mask_rectangle ifas_saphira_tutorial/tutorial_masking_configuration.ini</code>
+<code>python -m ifa_smeargle script_mask_rectangle ifas_saphira_tutorial/tutorial_masking_configuration.ini</code>
 
 ===Synthesizing the Masks===
 
@@ -171,7 +171,7 @@ This script finds all of the mask files and combines them into one mask file. Th
 
 Once these parameters have been set into the configuration file, you can execute the following command to synthesize the mask files into one:
 
-<code>python -m IfA_Smeargle script_synthesize_masks ifas_saphira_tutorial/tutorial_masking_configuration.ini</code>
+<code>python -m ifa_smeargle script_synthesize_masks ifas_saphira_tutorial/tutorial_masking_configuration.ini</code>
 
 By default, for this tutorial, this mask file is saved to ''ifas_saphira_tutorial/tutorial_data/SMEARGLE_MASKS/tutorial_synthesize_mask.mask.fits'' (the same directory as all of the other masks). This should make a make a mask file that is the sum of both the column and rectangle mask that was created earlier. This mask is the mask file that we will use for the data analysis. 
 
@@ -215,7 +215,7 @@ These filtering parameters (set within the masking configuration file) determine
 
 Once all of the configuration parameters are set in both files, you can run the following script to simultaneously apply a mask and a filter to a data file and to compute needed values for heat-map creation:
 
-<code>python -m IfA_Smeargle script_analysis_heatmap  ifas_saphira_tutorial/tutorial_analysis_configuration.ini</code>
+<code>python -m ifa_smeargle script_analysis_heatmap  ifas_saphira_tutorial/tutorial_analysis_configuration.ini</code>
 
 After this is run, you should notice that there are now fits files that are ''file.analysis.fits'', these are the analysis files. Masked and filtered values in this analysis file are replaced by NaNs, the original data is lost. The computed values from the analysis are also stored in the analysis fits file header. As the values  within these header cards can be a little unwieldy because of the restrictions fits file headers cards, it is not suggested you attempt to change these.
 
@@ -240,7 +240,7 @@ In order to plot the histogram, we need to assign the plotting parameters (i.e. 
 
 Once the parameters for plotting as been set, the plots can be created using the command:
 
-<code>python -m IfA_Smeargle script_plot_heatmap  ifas_saphira_tutorial/tutorial_plotting_configuration.ini</code>
+<code>python -m ifa_smeargle script_plot_heatmap  ifas_saphira_tutorial/tutorial_plotting_configuration.ini</code>
 
 Now, the plots are created. Double check that the masks and filters that we specified have been applied. The number of masked pixels include both masks and filters, so it would be normal for them to differ per image. There is a heat-map for every data file; this is standard behavior for all plotting functions.
 
@@ -250,4 +250,4 @@ That covers the basics of using this library for the purpose of processing SAPHI
 
 Other available scripts can be listed using:
 
-<code>python -m IfA_Smeargle script_special_list_scripts none</code>
+<code>python -m ifa_smeargle script_special_list_scripts none</code>
