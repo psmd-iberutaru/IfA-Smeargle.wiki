@@ -10,10 +10,10 @@ This is first and foremost a scripting library of functions designed to take det
 
 As such, both should be valid usages of this library:
 ; Terminal script 
-<code>python -m IfA_Smeargle {script_name} {config_file} </code>
+<code>python -m ifa_smeargle {script_name} {config_file} </code>
 ;Python import 
 ```python
-import IfA_Smeargle as ifas
+import ifa_smeargle as ifas
 ```
 Most tutorials deal with the terminal script version as it is the easiest one to use for the end user. The latter one requires knowledge that is not complex, but a bit out of scope for tutorials. 
 
@@ -27,7 +27,7 @@ The configuration file is a [https://en.wikipedia.org/wiki/INI_file <code>.ini</
 
 Logs are also important. Log files are created or reopened every time a terminal script is ran. Informational, warning, and non-stopping errors are written to the log file; it is very common for these messages to also be printed to the terminal while the script is being ran.
 
-For the full syntax of the terminal script call, you can call the help menu: <code> python -m IfA_Smeargle -h </code>
+For the full syntax of the terminal script call, you can call the help menu: <code> python -m ifa_smeargle -h </code>
 
 === Python Import Version ===
 
@@ -35,5 +35,5 @@ It is a code of Python that you are able to import functions and module files fr
 
 The following is the suggested way to import it into whatever file or cell-block/runtime environment you may be currently running. 
 ```python
-import IfA_Smeargle as ifas
+import ifa_smeargle as ifas
 ```
