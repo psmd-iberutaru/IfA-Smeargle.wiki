@@ -6,7 +6,7 @@ This is the tutorial for SAPHIRA based arrays. Like all other tutorials, the tut
 
 Run the following command to create a tutorial configuration file, you will use this configuration file to set up settings that you will use to create this tutorial. The configuration file should be generated in the same directory that you initiated this command. 
 
-<code>python -m ifa_smeargle script_special_create_tutorial_configuration_file none</code>
+<code>python -m ifa_smeargle script_special_create_tutorial_configuration_file none --override={'type':'tutorial'}</code>
 
 From there, open the configuration file (by default it will be ''tutorial_configuration.ini'') in your favorite text editor. You will want to change the following configuration parameters if they differ and save the file:
 
@@ -191,7 +191,7 @@ In the tutorial directory, there should be a configuration file for filter param
 
 Here, we will compute the needed values and prepare the data for the creation of a heat-map of the data. 
 
-We will also want to apply the synthesized (column and rectangle) mask that we created earlier. We will also (for the sake of this tutorial) create filters to apply to our data along with our masks. The filter that we will apply will create a filter for all values that are outside $\pm 3 \sigma$ outside of the mean.
+We will also want to apply the synthesized (column and rectangle) mask that we created earlier. We will also (for the sake of this tutorial) create filters to apply to our data along with our masks. The filter that we will apply will create a filter for all values that are outside μ ± 3σ outside of the mean.
 
 These analysis parameters set the mask that will be applied, which filter configuration file to use (the filter configuration file that determines how the filters are calculated), and the analysis function to be computed. In the analysis configuration file, change the following parameters if they differ: 
 
@@ -209,7 +209,7 @@ These filtering parameters (set within the masking configuration file) determine
 * <code>data_directory = 'ifas_saphira_tutorial/tutorial_data'</code>
 ** This is the directory where the fits data files are stored.
 * <code>[filter] run_filter_sigma_value = True</code>
-** This is the flag that determine whether or not a sigma filter will be applied. For this tutorial, this is now a filter for all values outside $\pm 3 \sigma$ will be made.
+** This is the flag that determine whether or not a sigma filter will be applied. For this tutorial, this is now a filter for all values outside μ ± 3σ will be made.
 * <code>[filter] sigma_multiple = 3</code>
 ** The multiple of sigma, plus or minus, that values outside it will be filtered out.
 
