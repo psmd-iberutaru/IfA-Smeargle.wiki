@@ -88,6 +88,9 @@ Once the configuration parameters are set in the file and saved, then you can ru
 
 You may have noticed that the data files are 3D, they contain two spatial axis and a temporal axis—here simulated. Here we will reduce these data cubes into individual 2D images for processing.
 
+We collapse the data cube into one image frame, preformatting a [https://en.wikipedia.org/wiki/Correlated_double_sampling correlated double sample operation]. However, the detector that we are measuring is completely dark, the light collection obtained either comes from internal ROIC glow or device dark current. Therefore, the data is very close or within the noise of the detector. We can improve our measurement by averaging over multiple frames, lowering the noise floor by a factor of N^(-½) for N number of frames. In reality, we don't usually see it drop quite this well since there's elements of fixed pattern noise in the images.  However, this method allows us to isolate the dark current from the read noise.
+Furthermore, we start the first 16 frames of the set a ways into the data set to get around any settling effects that usually occur after a device reset.  Usually, this recovery happens within the first few frames, but as any curve has an asymptote, those gradual changes actually show when you're looking for very low dark currents.
+
 In order to collapse the data into a 2D image, we will use the following algorithm:
 # Determine a “reference chunk” of frames in the data cube. (In a sense, these are your initial, or start, frames.) 
 # Determine a “averaging chunk” of frames in the data cube. (In a sense, these are your final, or end, frames.) 
