@@ -120,7 +120,7 @@ We will now create a few masks for our own for our array. Here we will create a 
 
 In order to mask columns, the masking parameters must be set first. In the masking configuration file, change the following parameters if they differ:
 
-* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data'</code>
+* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data/SMEARGLE_COLLPASE'</code>
 ** This is the directory where the fits data files are stored.
 * <code>subfolder = True</code>
 ** If this flag is True, then all of the masks computed using this configuration file will be saved into a sub-folder within the main data directory rather than in it.
@@ -139,7 +139,7 @@ Once these configurations are set, then the mask can be created. The script belo
 
 In order to mask a rectangle of pixels, the masking parameters must be set first. In the masking configuration file, change the following parameters if they differ:
 
-* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data'</code>
+* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data/SMEARGLE_COLLPASE'</code>
 ** This is the directory where the fits data files are stored.
 * <code>subfolder = True</code>
 ** If this flag is True, then all of the masks computed using this configuration file will be saved into a sub-folder within the main data directory rather than in it.
@@ -162,7 +162,7 @@ You may notice that the masks we created are multiple files. Each mask itself is
 
 This script finds all of the mask files and combines them into one mask file. The configuration parameters needed for this process are listed below. In the masking configuration file, change the following parameters if they differ: 
 
-* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data'</code>
+* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data/SMEARGLE_COLLPASE'</code>
 ** This is the directory where the fits data files are stored.
 * <code>subfolder = True</code>
 ** If this flag is True, then all of the masks computed using this configuration file will be saved into a sub-folder within the main data directory rather than in it.
@@ -173,7 +173,7 @@ Once these parameters have been set into the configuration file, you can execute
 
 <code>python -m ifa_smeargle script_synthesize_masks ifas_saphira_tutorial/tutorial_masking_configuration.ini</code>
 
-By default, for this tutorial, this mask file is saved to ''ifas_saphira_tutorial/tutorial_data/SMEARGLE_MASKS/tutorial_synthesize_mask.mask.fits'' (the same directory as all of the other masks). This should make a make a mask file that is the sum of both the column and rectangle mask that was created earlier. This mask is the mask file that we will use for the data analysis. 
+By default, for this tutorial, this mask file is saved to ''ifas_saphira_tutorial/tutorial_data/SMEARGLE_COLLPASE/SMEARGLE_MASKS/tutorial_synthesize_mask.mask.fits'' (the same directory as all of the other masks). This should make a make a mask file that is the sum of both the column and rectangle mask that was created earlier. This mask is the mask file that we will use for the data analysis. 
 
 ==Analyze the Data==
 
@@ -195,9 +195,9 @@ We will also want to apply the synthesized (column and rectangle) mask that we c
 
 These analysis parameters set the mask that will be applied, which filter configuration file to use (the filter configuration file that determines how the filters are calculated), and the analysis function to be computed. In the analysis configuration file, change the following parameters if they differ: 
 
-* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data'</code>
+* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data/SMEARGLE_COLLPASE'</code>
 ** This is the directory where the fits data files are stored.
-* <code>mask_file = ' ifas_saphira_tutorial/tutorial_data/SMEARGLE_MASKS/tutorial_synthesize_mask.mask.fits'</code>
+* <code>mask_file = ' ifas_saphira_tutorial/tutorial_data/SMEARGLE_COLLPASE/SMEARGLE_MASKS/tutorial_synthesize_mask.mask.fits'</code>
 ** This is the mask file that we have synthesized earlier, we want to apply it to the data.
 * <code>filter_config_file = 'ifas_saphira_tutorial/tutorial_masking_configuration.ini'</code>
 ** This is the path to the masking configuration file that holds all of the filtering parameters.
@@ -206,7 +206,7 @@ These analysis parameters set the mask that will be applied, which filter config
 
 These filtering parameters (set within the masking configuration file) determine which filters shall be applied. In the masking configuration file, change the following parameters if they differ: 
 
-* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data'</code>
+* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data/SMEARGLE_COLLPASE'</code>
 ** This is the directory where the fits data files are stored.
 * <code>[filter] run_filter_sigma_value = True</code>
 ** This is the flag that determine whether or not a sigma filter will be applied. For this tutorial, this is now a filter for all values outside μ ± 3σ will be made.
@@ -233,7 +233,7 @@ We will begin the plotting of our heat map. In truth, the plots are all saved to
 
 In order to plot the histogram, we need to assign the plotting parameters (i.e. aesthetic customization parameters) inside the plotting configuration file. In the plotting configuration file, change the following parameters if they differ: 
 
-* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data'</code>
+* <code>data_directory = 'ifas_saphira_tutorial/tutorial_data/SMEARGLE_COLLPASE'</code>
 ** This is the directory where the analyzed fits data files are stored. For this tutorial, these analyzed files are in the same directory as the original files.
 * <code>[heatmap] interpolation = 'none'</code>
 ** This is the method of interpolation for heat-map plotting where it is needed. However, most figures can discern the pixels such that interpolation is not needed.
