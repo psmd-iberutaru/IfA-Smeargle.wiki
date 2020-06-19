@@ -35,7 +35,11 @@ The tutorial should be generated now.
 
 == Reformatting ==
 
-The data generated somewhat resembles the raw output from a SAPHIRA array. However, the data needs to be reformatted into a form a lot easier and informative. 
+The data generated somewhat resembles the raw output from a SAPHIRA array. However, the data needs to be reformatted into a form a lot easier and informative.
+
+Currently, the detector takes multiple images of its dark current data, compiling these results into a data cube with time-stamp file names. This purpose of this section is to rename the data (using the time stamp metadata and with assumptions on the order of the data cubes taken) to include helpful information about how they were taken. EXPOSITORY ON WHY COLLPASE.
+
+Moreover, all of this metadata on these data cubes are also saved to their respective headers. This ensures that information is not lost in the event that the file names are accidentally changed.  
 
 In the tutorial directory, there should be a configuration file for reformatting parameters (''tutorial_reformat_configuration.ini''). The parameters for determining how to reformat the data is stored there.
 
@@ -59,6 +63,15 @@ You can now check the data files and double check that the files have the detect
 Next, we will apply information on the bias voltages that were used (and the trend from one image to another) from a predefined pattern. The predefined pattern is something that was defined when the detector took the images in a set. For the purposes of this tutorial, just assume the sequence of bias voltages for each image is 2 V, 4 V, 6 V, 8 V, 10 V; you will need to use your own values when processing real data.
 
 You may notice that we have 5 voltages and 10 data files. If the number of voltages within a set is less than the total number of data files, the script will assume that the voltage pattern provided describes a set and that multiple sets were taken in the given imaging run. As such, it will restart the voltage numbering (e.g. the fifth data file will be 10 V; the sixth will be 2 V; the seventh will be 4 V; etc.); the trends will still be computed normally. If the number of voltages is more than the number of data files, the program will number what it can and not include the last voltages.
+
+You may also notice that, after running the script, the bias voltages values are also tagged with slope modifiers. They represent the trend of the voltages, as determined by the voltage level preceding and succeeding the current cube. They mean:
+
+* '''mid''': The voltage trend is the same. The preceding voltage is the same as the current one; the succeeding voltage is the same as the current one.
+* '''up''': The voltage trend is going up. The preceding voltage is lower than the current one; the succeeding voltage is higher than the current one.
+* '''down''': The voltage trend is going down. The preceding voltage is higher than the current one; the succeeding voltage is lower than the current one.
+* '''top''': The voltage trend is at its local maximum. The preceding voltage is lower than the current one; the succeeding voltage is lower than the current one.
+* '''bot''': The voltage trend is at its local minimum. The preceding voltage is higher than the current one; the succeeding voltage is higher than the current one.
+* '''null''': The voltage trend is indeterminate. The program cannot tell how the preceding and succeeding voltages relate to the current one. This trend tag is the default.
 
 In the reformatting configuration file, change the following parameters if they differ:
 
