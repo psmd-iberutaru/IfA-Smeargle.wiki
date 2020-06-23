@@ -1,5 +1,7 @@
 This is the tutorial for SAPHIRA based arrays. Like all other tutorials, the tutorial files are, for the most part, generated. If you have not seen the [[Tutorials|general tutorial]] first, please do.
 
+[https://drive.google.com/file/d/19gGJF7Rw4H6T-3PifffQrwG-TxSXZtSh/view?usp=sharing A video has also been made, walking through this tutorial with more realistic data and commentary.]
+
 ==Tutorial==
 
 ===Generate Tutorial Files===
