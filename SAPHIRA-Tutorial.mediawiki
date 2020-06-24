@@ -39,7 +39,7 @@ The tutorial should be generated now.
 
 The data generated somewhat resembles the raw output from a SAPHIRA array. However, the data needs to be reformatted into a form a lot easier and informative.
 
-Currently, the detector takes multiple images of its dark current data, compiling these results into a data cube with time-stamp file names. This purpose of this section is to rename the data (using the time stamp metadata and with assumptions on the order of the data cubes taken) to include helpful information about how they were taken. EXPOSITORY ON WHY COLLPASE.
+Currently, the detector takes multiple images of its dark current data, compiling these results into a data cube with time-stamp file names. This purpose of this section is to rename the data (using the time stamp metadata and with assumptions on the order of the data cubes taken) to include helpful information about how they were taken.
 
 Moreover, all of this metadata on these data cubes are also saved to their respective headers. This ensures that information is not lost in the event that the file names are accidentally changed.  
 
