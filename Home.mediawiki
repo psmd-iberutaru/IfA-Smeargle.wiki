@@ -21,4 +21,7 @@ To complete the installation of this package, execute the following while in the
 
 All done, the package is installed and the wheel is created. You should be able to use it normally now.
 
+== Documentation ==
+
+Sections within this wiki should be adequate documentation on the aspects of general usage of this module. For documentation on the module code or functions and classes within the code, see the [https://psmd-iberutaru.github.io/IfA_Smeargle/ Sphinx automated documentation]. (Printable [https://github.com/psmd-iberutaru/IfA_Smeargle/blob/master/doc/build/latex/ifa_smeargle.pdf LaTeX version is here].)
 
